@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.5.7
+
+- Include automated dependency updates
+
+
 ## Version 1.5.6
 
 - Exclude legacy badges from rarity calculation ([020dcdd](https://github.com/fedora-infra/tahrir-api/commit/020dcdd))
