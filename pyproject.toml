@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "tahrir-api"
-version = "1.5.7"
+version = "1.5.8"
 description = "An API for interacting with the Tahrir database"
 
 license = "GPLv3+"
@@ -69,6 +69,7 @@ build-backend = "poetry.core.masonry.api"
 
 [tool.ruff]
 line-length = 100
+target-version = "py310"  # Match the minimum supported Python version (ruff defaults to 3.11)
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "S", "B", "RUF"]

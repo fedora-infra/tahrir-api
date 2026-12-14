@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 1.5.8
+
+- Cascade badge and person deletions to their authorizations, assertions, invitations, milestones, and current values ([6d431f4](https://github.com/fedora-infra/tahrir-api/commit/6d431f4))
+
+
 ## Version 1.5.7
 
 - Include automated dependency updates
