@@ -274,6 +274,50 @@ def test_badge_legacy_in_as_dict(api, dummy_badge_id, legacy_value, expected):
     assert badge_dict["legacy"] is expected
 
 
+@pytest.mark.parametrize("new_artwork_value", [True, False])
+def test_update_badge_new_artwork_field(api, dummy_badge_id, new_artwork_value):
+    """Test that update_badge can modify the new artwork flag"""
+    api.update_badge(dummy_badge_id, new_artwork=new_artwork_value)
+    badge = api.get_badge(dummy_badge_id)
+    assert badge.new_artwork is new_artwork_value
+
+
+def test_badge_new_artwork_default(api, dummy_badge_id):
+    """Test that a newly created badge uses the new artwork by default"""
+    badge = api.get_badge(dummy_badge_id)
+    assert badge.new_artwork is True
+
+
+@pytest.mark.parametrize(
+    "new_artwork_value,expected",
+    [
+        (False, False),
+        (True, True),
+    ],
+)
+def test_badge_new_artwork_in_as_dict(api, dummy_badge_id, new_artwork_value, expected):
+    """Test that as_dict includes the new_artwork field correctly"""
+    badge = api.get_badge(dummy_badge_id)
+    badge.new_artwork = new_artwork_value
+    api.session.flush()
+
+    badge_dict = api.get_badge(dummy_badge_id).as_dict()
+    assert "new_artwork" in badge_dict
+    assert badge_dict["new_artwork"] is expected
+
+
+def test_add_badge_new_artwork_false(api, dummy_issuer_id):
+    badge_id = api.add_badge(
+        "Legacy Artwork Badge",
+        "legacy-artwork.png",
+        "A badge with legacy artwork",
+        "Criteria",
+        dummy_issuer_id,
+        new_artwork=False,
+    )
+    assert api.get_badge(badge_id).new_artwork is False
+
+
 def test_badge_as_dict_includes_tag_names(api, dummy_issuer_id):
     badge_id = api.add_badge(
         "DictTagsBadge",

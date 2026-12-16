@@ -17,6 +17,7 @@ from sqlalchemy import (
     ForeignKey,
     select,
     Table,
+    true,
     Unicode,
     UniqueConstraint,
 )
@@ -110,6 +111,7 @@ class Badge(DeclarativeBase):
     created_on = Column(DateTime, nullable=False, default=datetime.datetime.now)
     tags = relationship("Tag", secondary=badge_tags, backref="badges")
     legacy = Column(Boolean, default=False, nullable=False, server_default=false())
+    new_artwork = Column(Boolean, default=True, nullable=False, server_default=true())
     rarity_id = Column(Integer, ForeignKey("rarities.id"), nullable=True)
     rarity = relationship("Rarity", back_populates="badges")
 
@@ -131,6 +133,7 @@ class Badge(DeclarativeBase):
             created_on=time.mktime(self.created_on.timetuple()),
             tags=[tag.name for tag in self.tags],
             legacy=self.legacy,
+            new_artwork=self.new_artwork,
             rarity=self.rarity.as_dict() if self.rarity else None,
         )
 

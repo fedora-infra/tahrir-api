@@ -158,6 +158,7 @@ class BadgeMethod:
         issuer_id: int,
         tags: list[str] | None = None,
         badge_id: str | None = None,
+        new_artwork: bool = True,
     ) -> str:
         """
         Add a new badge to the database
@@ -176,6 +177,9 @@ class BadgeMethod:
 
         :type tags: list[str]
         :param tags: List of tag names for this Badge.
+
+        :type new_artwork: bool
+        :param new_artwork: Whether the badge uses the new artwork style.
         """
 
         if not badge_id:
@@ -190,6 +194,7 @@ class BadgeMethod:
                 description=desc,
                 criteria=criteria,
                 issuer_id=issuer_id,
+                new_artwork=new_artwork,
             )
 
             if tags:
@@ -213,6 +218,7 @@ class BadgeMethod:
             - criteria: Badge criteria
             - tags: Badge tags (list of tag name strings)
             - legacy: Badge legacy status (boolean)
+            - new_artwork: Whether the badge uses the new artwork style (boolean)
 
         :raises KeyError: If invalid field names are provided
         :returns: badge_id if successful, False if badge doesn't exist
@@ -223,7 +229,15 @@ class BadgeMethod:
             return False
 
         # List of allowed fields to update
-        allowed_fields = ["name", "image", "description", "criteria", "tags", "legacy"]
+        allowed_fields = [
+            "name",
+            "image",
+            "description",
+            "criteria",
+            "tags",
+            "legacy",
+            "new_artwork",
+        ]
 
         # Check for invalid fields
         invalid_fields = set(kwargs.keys()) - set(allowed_fields)
